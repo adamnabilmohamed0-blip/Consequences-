@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Consequences">
+<title>Consequences</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0A1030}
+body{font-family:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+#app{min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#0A1030 0%,#111B4D 100%)}
+main{flex:1;padding:calc(32px + env(safe-area-inset-top,0px)) 20px 32px;display:flex;flex-direction:column;gap:32px}
+.brand{margin:0;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:.02em;text-align:center}
+h1{margin:0;font-weight:600;font-size:17px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.col{display:flex;flex-direction:column;gap:10px}
+button,input{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8FA3FF;outline-offset:2px}
+.pill{min-width:72px;min-height:44px;padding:0 16px;border:1.5px solid #fff;border-radius:22px;background:transparent;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.row{display:flex;align-items:center;gap:8px}
+.input{flex:1;min-width:0;height:44px;padding:0 12px;border:0;border-radius:8px;background:#fff;color:#0A1030;font-size:16px}
+.x{flex:none;width:44px;height:44px;border:1.5px solid rgba(255,255,255,.45);border-radius:8px;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.solid{min-height:48px;border:0;border-radius:8px;background:#fff;color:#0A1030;font-size:15px;font-weight:600;cursor:pointer}
+.item{display:block;min-height:44px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:17px;font-weight:500;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}
+.hint{margin:0;font-size:14px;line-height:1.5;color:#C4CEFF}
+.numrow{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
+.badge{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1F3FE0;color:#fff;font-size:15px;font-weight:600}
+.numrow .t{min-width:0;font-size:17px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.choose{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-bottom:24px}
+.big{min-height:140px;display:flex;align-items:center;justify-content:center;border-radius:20px;font-size:32px;font-weight:600;text-decoration:none}
+.big.good{background:#1F3FE0;color:#fff}
+.big.bad{background:#fff;color:#0A1030}
+.big.cls{min-height:96px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff}
+.big.bad.off{background:rgba(255,255,255,.12);color:rgba(255,255,255,.4);cursor:not-allowed}
+.grid12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.num{min-height:60px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;font-weight:600;text-decoration:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{text-align:center;font-size:12px;font-weight:500;color:#C4CEFF}
+.day{min-width:0;height:44px;padding:0;border-radius:10px;border:1.5px solid transparent;background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.day.blank{visibility:hidden}
+.day.past{color:rgba(255,255,255,.3);cursor:default}
+.day.today{border-color:#8FA3FF}
+.day.sel{background:#FFC857;color:#0A1030}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mnav .t{font-size:17px;font-weight:600}
+.round{width:44px;height:44px;border:1.5px solid rgba(255,255,255,.45);border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.round:disabled{color:rgba(255,255,255,.3);cursor:default}
+.selected{margin:8px 0 0;font-size:17px;font-weight:600;line-height:1.3;color:#FFC857}
+.rec{display:flex;align-items:flex-start;gap:6px;padding:8px;border-radius:12px;background:rgba(255,255,255,.08)}
+.chk{flex:none;width:44px;height:44px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.box{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:2px solid #fff}
+.box svg{opacity:0}
+.done .box{background:#FFC857;border-color:#FFC857}
+.done .box svg{opacity:1}
+.rtext{flex:1;min-width:0;padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.done .rtext{filter:blur(1.5px);opacity:.6;text-decoration:line-through}
+.rtext .s{font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.rtext .c{font-size:15px;font-weight:500;line-height:1.35;color:#C4CEFF;overflow-wrap:anywhere}
+.rtext .d{font-size:14px;font-weight:600;line-height:1.3;color:#FFC857}
+.del{flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:#C4CEFF;font-size:22px;line-height:1;cursor:pointer}
+nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid #E3E6EA;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1 1 0;min-width:0;min-height:64px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-top:3px solid transparent;text-decoration:none;color:#5A6270;font-size:11px;font-weight:500;line-height:1.2;text-align:center}
+nav a.on{border-top-color:#1F3FE0;color:#1F3FE0;font-weight:600}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;padding:24px;display:flex;align-items:center;justify-content:center;background:rgba(10,16,48,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.overlay .close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border:1.5px solid rgba(255,255,255,.45);border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.card{max-width:100%;padding:32px 36px;border-radius:24px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;text-decoration:none;color:#fff}
+.card .n{font-size:37px;font-weight:600;line-height:1;color:#FFC857}
+.card .l{font-size:20px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.card .go{margin-top:8px;font-size:14px;font-weight:600;color:#FFC857}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+'use strict';
+
+var K = {
+  students: 'consequences-wheel-student',
+  cons: 'consequences-wheel-consequence',
+  picked: 'consequences-picked-number',
+  pStudent: 'consequences-picked-student',
+  pCons: 'consequences-picked-consequence',
+  pType: 'consequences-picked-type',
+  flow: 'consequences-flow-id',
+  deadline: 'consequences-deadline',
+  history: 'consequences-history',
+  rules: 'consequences-rules',
+  good: 'consequences-good-list',
+  s7a: 'consequences-students-7a',
+  s7b: 'consequences-students-7b'
+};
+
+function getJSON(key, fallback) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return fallback;
+}
+function setJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function getStr(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
+function setStr(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function fmtLong(iso) {
+  var p = iso.split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/* ---- data ---- */
+var STUDENT_SEED = [
+  'آدم حلمي',
+  'آدم نبيل',
+  'إسلام سعد',
+  'حمزه محمد',
+  'زياد وليد',
+  'عبد الله محمد',
+  'عمر محمد',
+  'عمر تامر',
+  'عمر محمود',
+  'علي محمد',
+  'علي غازي',
+  'فارس محمد',
+  'فهد محمد',
+  'محمد دويش',
+  'محمد حسن',
+  'يوسف خالد',
+  'يوسف السيد'
+];
+function loadStudents() {
+  if (getStr('consequences-students-seeded-v1') !== '1') {
+    var seeded = STUDENT_SEED.map(function (label, i) { return { id: i + 1, label: label }; });
+    var fresh = { entries: seeded, nextId: seeded.length + 1 };
+    setJSON(K.students, fresh);
+    setStr('consequences-students-seeded-v1', '1');
+    return fresh;
+  }
+  var d = getJSON(K.students, null);
+  if (d && Array.isArray(d.entries)) return { entries: d.entries.map(function (e) { return { id: e.id, label: e.label }; }), nextId: d.nextId || d.entries.length + 1 };
+  return { entries: [], nextId: 1 };
+}
+var RULES_SEED = ["Arrive on time and be ready to learn.", "Listen when the teacher or a classmate is speaking.", "Raise your hand before speaking.", "Respect everyone: no teasing, shouting or bad words.", "Keep your hands and feet to yourself.", "Stay in your seat unless you have permission.", "Keep your desk and the classroom clean.", "Bring your books, notebook and pens every day.", "Do your homework and hand it in on time.", "Take care of school property.", "No phones or games during lessons.", "Ask for permission before leaving the classroom."];
+function loadRules() {
+  var d = getJSON(K.rules, null);
+  if (d && Array.isArray(d.entries)) return { entries: d.entries.map(function (e) { return { id: e.id, label: e.label }; }), nextId: d.nextId || d.entries.length + 1 };
+  var r = { entries: RULES_SEED.map(function (l, i) { return { id: i + 1, label: l }; }), nextId: RULES_SEED.length + 1 };
+  setJSON(K.rules, r);
+  return r;
+}
+function normalize(ent) {
+  var order = ent.slice().sort(function (a, b) { return (a.num || 0) - (b.num || 0); });
+  var rank = {};
+  order.forEach(function (x, i) { rank[x.id] = i + 1; });
+  return ent.map(function (x) { return { id: x.id, label: x.label, num: rank[x.id] }; });
+}
+var SEED = [
+  'Call home: A parent or guardian will be contacted.',
+  'Meeting with the principal: A meeting with the principal will be arranged.',
+  'Meeting with the social worker: Report to the school social worker for a follow-up meeting.',
+  'Loss of PE session: You may miss one PE session, in line with school policy.',
+  'Loss of school football league: You may be excluded from the school football league, in line with school policy.',
+  'Extra homework: Complete an additional teacher-assigned homework task.',
+  'Reflection essay: Write a full-page reflection about your choices and how to improve.',
+  'Written reflection: Write what happened, who was affected, and what you will do differently.',
+  'Extra classwork: Complete an additional practice task assigned by your teacher.',
+  'Lunchtime check-in: Spend the agreed time checking in with a staff member.',
+  'Parent–teacher meeting: Your parent or guardian will be invited to meet with the school.',
+  'Behavior improvement plan: Follow a short improvement plan with clear targets and staff support.',
+  'Meeting with Miss Rana – Back Office: Report to Miss Rana at the Back Office for a follow-up meeting.',
+  'Meeting with Mr Islam – Head of English Department: Report to Mr Islam, Head of the English Department, for a follow-up meeting.'
+];
+function loadCons() {
+  if (getStr('consequences-seeded-v1') !== '1') {
+    var seeded = SEED.map(function (label, i) { return { id: i + 1, label: label, num: i + 1 }; });
+    var fresh = { entries: seeded, nextId: seeded.length + 1 };
+    setJSON(K.cons, fresh);
+    setStr('consequences-seeded-v1', '1');
+    return fresh;
+  }
+  var d = getJSON(K.cons, null);
+  if (d && Array.isArray(d.entries)) {
+    var ent = d.entries.map(function (e, i) { return { id: e.id, label: e.label, num: e.num || i + 1 }; });
+    return { entries: normalize(ent), nextId: d.nextId || ent.length + 1 };
+  }
+  return { entries: [], nextId: 1 };
+}
+var GOOD_SEED = [
+  'Cinema day: Enjoy a special movie day at school!',
+  'Choose your seat: Choose your favorite seat in the classroom for one day.',
+  'Simple gift: Receive a special little gift as a reward.',
+  'Positive home call: Your parents will receive a positive phone call celebrating your achievement.',
+  'Extra grades: Earn extra marks for your outstanding effort, according to school policy.',
+  'Casual day pass: Choose one day to come to school in casual clothes instead of your school uniform, with school approval.',
+  'Cash reward: Receive a small cash prize as a reward for your excellent effort and behavior.',
+  'Snack treat: Get a small snack as a special reward.',
+  'Skip one task: Skip one classroom task with teacher approval.',
+  'Mystery gift: Get a surprise gift!',
+  'Golden star certificate: Receive a special certificate of achievement.',
+  'Friend seat pass: Sit next to your chosen friend for one lesson.',
+  'Teacher for 10 minutes: Be the teacher for 10 minutes!',
+  'Choose the class game: Choose a fun game for the whole class.'
+];
+function loadGood() {
+  if (getStr('consequences-good-seeded-v1') !== '1') {
+    var seeded = GOOD_SEED.map(function (label, i) { return { id: i + 1, label: label, num: i + 1 }; });
+    var fresh = { entries: seeded, nextId: seeded.length + 1 };
+    setJSON(K.good, fresh);
+    setStr('consequences-good-seeded-v1', '1');
+    return fresh;
+  }
+  var d = getJSON(K.good, null);
+  if (d && Array.isArray(d.entries)) {
+    var ent = d.entries.map(function (e, i) { return { id: e.id, label: e.label, num: e.num || i + 1 }; });
+    return { entries: normalize(ent), nextId: d.nextId || ent.length + 1 };
+  }
+  return { entries: [], nextId: 1 };
+}
+function storeFor(page) { return page === 'good' ? goodCons : cons; }
+var SEEDS = { '7a': ["Esinat Ayman", "Eman Ashraf", "Soraya Hany", "Jana Mohamed", "Dahab Amr", "Roqaya Ahmed", "Rahaf Hamdy", "Sama Ehab", "Salma Khaled", "Shahd Yehia", "Mariam Mahmoud", "Noura Assem", "Yasmina Abdelaty", "Rofida Mohamed", "Linda Ahmed", "Jana Ahmed", "Mira Anas", "Aisel Abdallah"], '7b': ["Ahmed Ibrahim", "Ahmed Salah", "Adam Hamada", "Adam Saad", "Khaled Mohamed", "Rayan Waleed", "Omar Mahmoud", "Omar Hany", "Mohamed Ahmed", "Mohamed Hosny", "Mohamed Sherif", "Mahmoud Khaled", "Mostafa El-Sayed", "Yasser Hamada", "Moaz Mahmoud", "Rayan Mohamed"] };
+function loadClassList(key, cls) {
+  var d = getJSON(key, null);
+  var r = { entries: [], nextId: 1 };
+  if (d && Array.isArray(d.entries)) r = { entries: d.entries.map(function (e) { return { id: e.id, label: e.label }; }), nextId: d.nextId || d.entries.length + 1 };
+  var flag = 'consequences-students-' + cls + '-seeded-v1';
+  try {
+    if (localStorage.getItem(flag) !== '1') {
+      var have = {};
+      r.entries.forEach(function (e) { have[e.label] = 1; });
+      SEEDS[cls].forEach(function (l) { if (!have[l]) { r.entries.push({ id: r.nextId, label: l }); r.nextId++; } });
+      localStorage.setItem(flag, '1');
+      localStorage.setItem(key, JSON.stringify(r));
+    }
+  } catch (e) {}
+  return r;
+}
+var stu = { '7c': loadStudents(), '7a': loadClassList(K.s7a, '7a'), '7b': loadClassList(K.s7b, '7b') };
+function isStudentPage(page) { return page.indexOf('student-') === 0; }
+function classOf(page) { return isStudentPage(page) ? page.slice(8) : '7c'; }
+function studentStore(page) { return stu[classOf(page)] || stu['7c']; }
+var rules = loadRules();
+var cons = loadCons();
+var goodCons = loadGood();
+var ui = { editing: false, result: null, view: null, focusId: null };
+
+var ICONS = {
+  student: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  cons: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>',
+  rules: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>',
+  history: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+};
+
+/* ---- routing ---- */
+function route() {
+  var r = (location.hash || '').replace(/^#\/?/, '');
+  return ['student', 'student-7a', 'student-7b', 'student-7c', 'number', 'type', 'consequence', 'good', 'deadline', 'history', 'rules'].indexOf(r) >= 0 ? r : 'student';
+}
+
+/* ---- views ---- */
+function head(title, withEdit) {
+  return '<p class="brand">Consequences</p><div class="head"><h1>' + esc(title) + '</h1>' +
+    (withEdit ? '<button type="button" class="pill" data-action="edit">' + (ui.editing ? 'Done' : 'Edit') + '</button>' : '') + '</div>';
+}
+
+function viewClass() {
+  return '<p class="brand">Consequences</p><h1>Choose the student</h1><div class="choose">' +
+    '<a class="big cls" href="#/student-7a">7A</a><a class="big cls" href="#/student-7b">7B</a><a class="big cls" href="#/student-7c">7C</a></div>';
+}
+
+function viewStudent() {
+  var students = studentStore(route());
+  var h = head('Choose the student \u00b7 ' + classOf(route()).toUpperCase(), true);
+  if (ui.editing) {
+    h += '<div class="col">';
+    students.entries.forEach(function (e, i) {
+      h += '<div class="row"><input class="input" dir="auto" id="s-' + e.id + '" type="text" aria-label="Name ' + (i + 1) + '" value="' + esc(e.label) + '" data-input="student" data-id="' + e.id + '">' +
+        '<button type="button" class="x" aria-label="Remove name" data-action="remove" data-id="' + e.id + '">&times;</button></div>';
+    });
+    h += '<button type="button" class="solid" data-action="add">Add</button></div>';
+  } else {
+    var names = students.entries.filter(function (e) { return e.label && e.label.trim() !== ''; });
+    h += '<div class="col">';
+    names.forEach(function (e) {
+      h += '<a class="item" dir="auto" href="#/number" data-action="pickStudent" data-id="' + e.id + '">' + esc(e.label) + '</a>';
+    });
+    if (!names.length) h += '<p class="hint">No names yet. Tap Edit to add some.</p>';
+    h += '</div>';
+  }
+  return h;
+}
+
+function viewNumber() {
+  var h = '<p class="brand">Consequences</p><h1>Choose a number</h1><div class="grid12">';
+  for (var n = 1; n <= 14; n++) {
+    h += '<a class="num" href="#/type" data-action="pickNumber" data-n="' + n + '">' + n + '</a>';
+  }
+  return h + '</div>';
+}
+
+function viewConsequence() {
+  var cons = storeFor(route());
+  var h = head('Choose the consequence', true);
+  if (ui.editing) {
+    h += '<div class="col">';
+    cons.entries.forEach(function (e) {
+      h += '<div class="row"><span class="badge">' + e.num + '</span>' +
+        '<input class="input" id="c-' + e.id + '" type="text" aria-label="Consequence ' + e.num + '" value="' + esc(e.label) + '" data-input="cons" data-id="' + e.id + '">' +
+        '<button type="button" class="x" aria-label="Remove consequence" data-action="remove" data-id="' + e.id + '">&times;</button></div>';
+    });
+    h += '<button type="button" class="solid" data-action="add">Add</button></div>';
+  } else {
+    var src = route() === 'consequence' ? effEntries(cons.entries, getStr(K.pStudent)) : cons.entries;
+    var items = src.filter(function (e) { return e.label && e.label.trim() !== ''; })
+      .sort(function (a, b) { return a.num - b.num; });
+    h += '<div class="col">';
+    items.forEach(function (e) {
+      h += '<div class="numrow"><span class="badge">' + e.num + '</span><span class="t">' + esc(e.label) + '</span></div>';
+    });
+    if (!items.length) h += '<p class="hint">No consequences yet. Tap Edit to add some.</p>';
+    if (items.length >= 2) h += '<button type="button" class="solid" style="margin-top:6px" data-action="shuffle">Shuffle</button>';
+    h += '</div>';
+  }
+  if (ui.result) {
+    h += '<div class="overlay"><button type="button" class="close" aria-label="Close result" data-action="closeResult">&times;</button>' +
+      '<a class="card" href="#/deadline"><span class="n">' + ui.result.num + '</span><span class="l">' + esc(ui.result.label) + '</span><span class="go">Choose the deadline &rarr;</span></a></div>';
+  }
+  return h;
+}
+
+function normName(s) {
+  return String(s || '').replace(/[آأإ]/g, 'ا').replace(/\s+/g, ' ').trim();
+}
+function viewType() {
+  var blocked = normName(getStr(K.pStudent)) === normName('ادم نبيل');
+  return '<p class="brand">Consequences</p><h1>Good or bad?</h1><div class="choose">' +
+    '<a class="big good" href="#/good">Good</a>' +
+    (blocked
+      ? '<div class="big bad off" role="link" aria-disabled="true" aria-label="Bad, not available for this student">Bad</div>'
+      : '<a class="big bad" href="#/consequence">Bad</a>') + '</div>';
+}
+
+function viewDeadline() {
+  var now = new Date();
+  var ty = now.getFullYear(), tm = now.getMonth();
+  var todayIso = ty + '-' + pad(tm + 1) + '-' + pad(now.getDate());
+  var v = ui.view || { y: ty, m: tm };
+  var lead = new Date(v.y, v.m, 1).getDay();
+  var dim = new Date(v.y, v.m + 1, 0).getDate();
+  var saved = getStr(K.deadline);
+  var sel = saved && saved >= todayIso ? saved : '';
+  var atCurrent = v.y === ty && v.m === tm;
+  var h = '<p class="brand">Consequences</p><h1>Choose the deadline</h1><div class="col" style="gap:12px">';
+  h += '<div class="mnav"><button type="button" class="round" aria-label="Previous month" data-action="prevMonth"' + (atCurrent ? ' disabled' : '') + '>&lsaquo;</button>' +
+    '<span class="t">' + new Date(v.y, v.m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</span>' +
+    '<button type="button" class="round" aria-label="Next month" data-action="nextMonth">&rsaquo;</button></div>';
+  h += '<div class="cal">';
+  ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (d) { h += '<span class="dow">' + d + '</span>'; });
+  for (var i = 0; i < lead; i++) h += '<button type="button" class="day blank" disabled tabindex="-1" aria-hidden="true"></button>';
+  for (var d = 1; d <= dim; d++) {
+    var iso = v.y + '-' + pad(v.m + 1) + '-' + pad(d);
+    var past = iso < todayIso;
+    var cls = 'day' + (past ? ' past' : '') + (iso === todayIso ? ' today' : '') + (iso === sel ? ' sel' : '');
+    h += '<button type="button" class="' + cls + '" aria-label="' + fmtLong(iso) + '"' + (past ? ' disabled' : '') + ' data-action="pickDate" data-iso="' + iso + '">' + d + '</button>';
+  }
+  h += '</div>';
+  if (sel) h += '<p class="selected">' + fmtLong(sel) + '</p>';
+  return h + '</div>';
+}
+
+function viewHistory() {
+  var recs = getJSON(K.history, []);
+  if (!Array.isArray(recs)) recs = [];
+  var h = '<p class="brand">Consequences</p><h1>History</h1><div class="col">';
+  recs.forEach(function (r) {
+    var when = r.deadline ? fmtLong(r.deadline) : '';
+    h += '<div class="rec' + (r.done ? ' done' : '') + '">' +
+      '<button type="button" class="chk" role="checkbox" aria-checked="' + (r.done ? 'true' : 'false') + '" aria-label="Mark ' + esc(r.student) + ' as done" data-action="toggleDone" data-id="' + esc(r.id) + '">' +
+      '<span class="box"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0A1030" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span></button>' +
+      '<div class="rtext"><span class="s">' + esc(r.student) + '</span><span class="c">' + esc(r.consequence) + '</span><span class="d">' + esc(when) + '</span></div>' +
+      '<button type="button" class="del" aria-label="Delete ' + esc(r.student) + '" data-action="deleteRec" data-id="' + esc(r.id) + '">&times;</button></div>';
+  });
+  if (!recs.length) h += '<p class="hint">Nothing here yet.</p>';
+  return h + '</div>';
+}
+
+function viewRules() {
+  var h = head('Rules', true);
+  h += '<div class="col">';
+  if (ui.editing) {
+    rules.entries.forEach(function (e, i) {
+      h += '<div class="row"><input class="input" dir="auto" id="r-' + e.id + '" type="text" aria-label="Rule ' + (i + 1) + '" value="' + esc(e.label) + '" data-input="rule" data-id="' + e.id + '">' +
+        '<button type="button" class="x" aria-label="Remove rule" data-action="ruleRemove" data-id="' + e.id + '">&times;</button></div>';
+    });
+    h += '<button type="button" class="solid" data-action="ruleAdd">Add</button>';
+  } else {
+    var list = rules.entries.filter(function (e) { return e.label && e.label.trim() !== ''; });
+    list.forEach(function (e, i) {
+      h += '<div class="item" dir="auto"><b style="opacity:.6;margin-right:10px">' + (i + 1) + '</b>' + esc(e.label) + '</div>';
+    });
+    if (!list.length) h += '<p class="hint">No rules yet. Tap Edit to add some.</p>';
+  }
+  return h + '</div>';
+}
+
+function nav(page) {
+  var tab = page === 'student' || isStudentPage(page) || page === 'number' ? 0 : page === 'type' || page === 'consequence' || page === 'good' || page === 'deadline' ? 1 : page === 'rules' ? 3 : 2;
+  function a(i, href, icon, label) {
+    return '<a href="' + href + '"' + (tab === i ? ' class="on" aria-current="page"' : '') + '>' + icon + '<span>' + label + '</span></a>';
+  }
+  return '<nav aria-label="Main">' + a(0, '#/student', ICONS.student, 'Choose the student') +
+    a(1, '#/type', ICONS.cons, 'Choose the consequence') + a(2, '#/history', ICONS.history, 'History') + a(3, '#/rules', ICONS.rules, 'Rules') + '</nav>';
+}
+
+function render() {
+  var page = route();
+  var body = page === 'student' ? viewClass() : isStudentPage(page) ? viewStudent() : page === 'number' ? viewNumber() : page === 'type' ? viewType() :
+    page === 'consequence' || page === 'good' ? viewConsequence() : page === 'deadline' ? viewDeadline() : page === 'rules' ? viewRules() : viewHistory();
+  document.getElementById('app').innerHTML = '<main>' + body + '</main>' + nav(page);
+  if (ui.focusId) {
+    var el = document.getElementById(ui.focusId);
+    if (el) el.focus();
+    ui.focusId = null;
+  }
+}
+
+/* ---- actions ---- */
+function saveStudents() { var c = classOf(route()); setJSON(c === '7a' ? K.s7a : c === '7b' ? K.s7b : K.students, studentStore(route())); }
+function saveCons() { var pg = route(); setJSON(pg === 'good' ? K.good : K.cons, storeFor(pg)); }
+
+var HARD_ORDER = ['Lunchtime check-in', 'Extra classwork', 'Written reflection', 'Extra homework', 'Meeting with Miss Rana', 'Meeting with Mr Islam', 'Meeting with the social worker', 'Reflection essay', 'Behavior improvement plan', 'Loss of PE session', 'Meeting with the principal', 'Parent\u2013teacher meeting', 'Call home', 'Loss of school football league'];
+var HARD_LABEL = 'Loss of school football league: You may be excluded from the school football league, in line with school policy.';
+function stepsMap() { var m = getJSON('consequences-bad-steps', {}); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; }
+function escalateBad(student) {
+  var m = stepsMap();
+  m[normName(student)] = (m[normName(student)] || 0) + 1;
+  setJSON('consequences-bad-steps', m);
+}
+function effEntries(entries, student) {
+  var out = entries.map(function (e) { return { id: e.id, label: e.label, num: e.num }; });
+  var k = stepsMap()[normName(student)] || 0;
+  var N = HARD_ORDER.length;
+  function rankOf(label) { for (var i = 0; i < N; i++) if (label.indexOf(HARD_ORDER[i]) === 0) return i; return -1; }
+  function labelFor(r) { var l = null; out.forEach(function (e) { if (!l && rankOf(e.label) === r) l = e.label; }); return l || (r === N - 1 ? HARD_LABEL : null); }
+  for (var step = 0; step < k; step++) {
+    var lo = -1, loIdx = -1;
+    for (var r = 0; r < N && lo < 0; r++) for (var j = 0; j < out.length; j++) if (rankOf(out[j].label) === r) { lo = r; loIdx = j; break; }
+    if (lo < 0) break;
+    var target = -1;
+    for (var t = N - 1; t > lo && target < 0; t--) {
+      var cnt = out.filter(function (e) { return rankOf(e.label) === t; }).length;
+      if (cnt < 2 && labelFor(t)) target = t;
+    }
+    if (target < 0) break;
+    out[loIdx].label = labelFor(target);
+  }
+  return out;
+}
+function saveRecord(iso) {
+  var flow = getStr(K.flow);
+  if (!flow) return;
+  var list = getJSON(K.history, []);
+  if (!Array.isArray(list)) list = [];
+  var student = getStr(K.pStudent), consequence = getStr(K.pCons);
+  var i = -1;
+  list.forEach(function (r, idx) { if (r.id === flow) i = idx; });
+  var kind = getStr(K.pType) || '';
+  var isNew = i < 0;
+  if (i >= 0) list[i] = { id: flow, student: student, consequence: consequence, deadline: iso, done: list[i].done, kind: list[i].kind || kind };
+  else list.unshift({ id: flow, student: student, consequence: consequence, deadline: iso, done: false, kind: kind });
+  setJSON(K.history, list);
+  if (isNew && kind === 'bad') {
+    var n = list.filter(function (r) { return r.student === student && r.kind === 'bad'; }).length;
+    if (n % 2 === 0) escalateBad(student);
+  }
+}
+
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('[data-action]');
+  if (!t) return;
+  var action = t.getAttribute('data-action');
+  var id = t.getAttribute('data-id');
+  var page = route();
+  var cons = storeFor(page);
+  var students = studentStore(page);
+
+  if (action === 'ruleAdd') { rules.entries.push({ id: rules.nextId, label: '' }); ui.focusId = 'r-' + rules.nextId; rules.nextId++; setJSON(K.rules, rules); render(); return; }
+  if (action === 'ruleRemove') { rules.entries = rules.entries.filter(function (x) { return String(x.id) !== id; }); setJSON(K.rules, rules); render(); return; }
+  if (action === 'pickStudent') {
+    var s = students.entries.filter(function (e) { return String(e.id) === id; })[0];
+    if (s) {
+      setStr(K.pStudent, s.label);
+      setStr(K.pCons, '');
+      setStr(K.flow, String(Date.now()));
+    }
+    return; /* link navigates */
+  }
+  if (action === 'pickNumber') {
+    setStr(K.picked, t.getAttribute('data-n'));
+    return;
+  }
+  if (action === 'edit') {
+    if (ui.editing && page === 'rules') { rules.entries = rules.entries.filter(function (x) { return x.label && x.label.trim() !== ''; }); setJSON(K.rules, rules); }
+    else if (ui.editing && !isStudentPage(page)) {
+      cons.entries = normalize(cons.entries.filter(function (x) { return x.label && x.label.trim() !== ''; }));
+      saveCons();
+    }
+    ui.editing = !ui.editing;
+    render();
+    return;
+  }
+  if (action === 'add') {
+    if (isStudentPage(page)) {
+      students.entries.push({ id: students.nextId, label: '' });
+      ui.focusId = 's-' + students.nextId;
+      students.nextId++;
+      saveStudents();
+    } else {
+      cons.entries.push({ id: cons.nextId, label: '', num: cons.entries.length + 1 });
+      ui.focusId = 'c-' + cons.nextId;
+      cons.nextId++;
+      saveCons();
+    }
+    render();
+    return;
+  }
+  if (action === 'remove') {
+    if (isStudentPage(page)) {
+      students.entries = students.entries.filter(function (x) { return String(x.id) !== id; });
+      saveStudents();
+    } else {
+      cons.entries = normalize(cons.entries.filter(function (x) { return String(x.id) !== id; }));
+      saveCons();
+    }
+    render();
+    return;
+  }
+  if (action === 'shuffle') {
+    var n = cons.entries.length, perm, tries;
+    for (tries = 0; tries < 10; tries++) {
+      perm = [];
+      for (var i = 1; i <= n; i++) perm.push(i);
+      for (var j = n - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = perm[j]; perm[j] = perm[k]; perm[k] = tmp;
+      }
+      if (n < 2 || cons.entries.some(function (x, idx) { return x.num !== perm[idx]; })) break;
+    }
+    cons.entries = cons.entries.map(function (x, idx) { return { id: x.id, label: x.label, num: perm[idx] }; });
+    saveCons();
+    var picked = parseInt(getStr(K.picked), 10) || 0;
+    var hit = null;
+    (page === 'consequence' ? effEntries(cons.entries, getStr(K.pStudent)) : cons.entries).forEach(function (x) { if (x.num === picked && x.label && x.label.trim() !== '') hit = x; });
+    setStr(K.pCons, hit ? hit.label : '');
+    setStr(K.pType, page === 'good' ? 'good' : 'bad');
+    ui.result = hit ? { num: hit.num, label: hit.label } : null;
+    render();
+    return;
+  }
+  if (action === 'closeResult') { ui.result = null; render(); return; }
+  if (action === 'prevMonth' || action === 'nextMonth') {
+    var now = new Date();
+    var v = ui.view || { y: now.getFullYear(), m: now.getMonth() };
+    var d = new Date(v.y, v.m + (action === 'nextMonth' ? 1 : -1), 1);
+    ui.view = { y: d.getFullYear(), m: d.getMonth() };
+    render();
+    return;
+  }
+  if (action === 'pickDate') {
+    var iso = t.getAttribute('data-iso');
+    setStr(K.deadline, iso);
+    saveRecord(iso);
+    render();
+    return;
+  }
+  if (action === 'toggleDone' || action === 'deleteRec') {
+    var list = getJSON(K.history, []);
+    if (!Array.isArray(list)) list = [];
+    if (action === 'toggleDone') {
+      list = list.map(function (x) { return String(x.id) === id ? { id: x.id, student: x.student, consequence: x.consequence, deadline: x.deadline, done: !x.done, kind: x.kind } : x; });
+    } else {
+      list = list.filter(function (x) { return String(x.id) !== id; });
+    }
+    setJSON(K.history, list);
+    render();
+  }
+});
+
+document.addEventListener('input', function (ev) {
+  var t = ev.target;
+  var kind = t.getAttribute && t.getAttribute('data-input');
+  if (!kind) return;
+  var id = t.getAttribute('data-id');
+  if (kind === 'rule') { rules.entries.forEach(function (x) { if (String(x.id) === id) x.label = t.value; }); setJSON(K.rules, rules); return; }
+  var store = kind === 'student' ? studentStore(route()) : storeFor(route());
+  store.entries.forEach(function (x) { if (String(x.id) === id) x.label = t.value; });
+  if (kind === 'student') saveStudents(); else saveCons();
+});
+
+window.addEventListener('hashchange', function () {
+  ui.editing = false;
+  ui.result = null;
+  window.scrollTo(0, 0);
+  render();
+});
+window.addEventListener('storage', function () {
+  stu = { '7c': loadStudents(), '7a': loadClassList(K.s7a, '7a'), '7b': loadClassList(K.s7b, '7b') };
+  rules = loadRules();
+  cons = loadCons();
+  goodCons = loadGood();
+  if (!ui.editing) render();
+});
+
+/* ---- hidden extras ---- */
+(function () {
+  var EGGS = 5;
+  function found(id) {
+    var list = getJSON('consequences-eggs', []);
+    if (!Array.isArray(list)) list = [];
+    var isNew = list.indexOf(id) < 0;
+    if (isNew) { list.push(id); setJSON('consequences-eggs', list); }
+    var msg = list.length >= EGGS ? '🏆 You found all ' + EGGS + ' eggs!' :
+      '🥚 Secret ' + (isNew ? 'found' : 'again') + ': ' + list.length + '/' + EGGS;
+    var CODES = { brand: 'K7M-4QX', hold: 'R2T-9WB', month: 'H5N-8ZD', rule: 'V3C-6LP', typed: 'J9F-2YG' };
+    var code = CODES[id] || '';
+    var old = document.querySelectorAll('[data-egg]');
+    for (var q = 0; q < old.length; q++) old[q].parentNode.removeChild(old[q]);
+    var el = document.createElement('div');
+    el.setAttribute('role', 'status');
+    el.setAttribute('data-egg', '1');
+    el.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99;width:min(86%,320px);box-sizing:border-box;padding:24px 20px;border-radius:20px;background:#FFC857;color:#0A1030;font:600 15px Sora,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;cursor:pointer';
+    el.innerHTML = '<div style="font-size:14px;margin-bottom:10px"></div><div style="font-size:34px;letter-spacing:.08em;margin:6px 0 12px"></div><div style="font-size:15px;line-height:1.35"></div><div style="margin-top:12px;font-size:12px;opacity:.6">Tap to close</div>';
+    el.children[0].textContent = msg;
+    el.children[1].textContent = code;
+    el.children[2].textContent = 'Tell the code to MS Hamsa';
+    el.addEventListener('click', function (e) { e.stopPropagation(); if (el.parentNode) el.parentNode.removeChild(el); });
+    document.body.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 15000);
+  }
+  var taps = {};
+  function multi(id, n, ms) {
+    var now = Date.now();
+    var a = (taps[id] || []).filter(function (t) { return now - t < ms; });
+    a.push(now); taps[id] = a;
+    if (a.length >= n) { taps[id] = []; found(id); }
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.brand')) multi('brand', 7, 3000);
+    var page = route();
+    if (page === 'deadline') {
+      var m = t.closest('.mnav .t');
+      if (m) multi('month', 5, 2500);
+    }
+    if (page === 'rules') {
+      var it = t.closest('.item');
+      if (it && it.parentNode) {
+        var idx = Array.prototype.indexOf.call(it.parentNode.children, it);
+        if (idx === rules.entries.length - 1 || idx === 11) multi('rule', 3, 1500);
+      }
+    }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t && t.value && /^\s*easter\s*egg\s*$/i.test(t.value)) found('typed');
+  });
+  var press = null;
+  document.addEventListener('pointerdown', function (ev) {
+    var t = ev.target;
+    if (route() === 'history' && t && t.closest && t.closest('h1')) {
+      press = setTimeout(function () { found('hold'); press = null; }, 2000);
+    }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave', 'pointermove'].forEach(function (n) {
+    document.addEventListener(n, function () { if (press) { clearTimeout(press); press = null; } });
+  });
+})();
+
+render();
+})();
+</script>
+<script>if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
+</body>
+</html>
